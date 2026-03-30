@@ -1,4 +1,4 @@
-import { useFetcher } from "react-router";
+import { redirect } from "react-router";
 import type { Route } from "./+types/fragment.add-to-cart";
 
 export async function loader({ context, params }: Route.LoaderArgs) {
@@ -26,7 +26,7 @@ export async function loader({ context, params }: Route.LoaderArgs) {
   };
 }
 
-export async function action({ context, params }: Route.ActionArgs) {
+export async function action({ context, params, request }: Route.ActionArgs) {
   const productId = params.productId;
   const id = crypto.randomUUID();
 
@@ -36,19 +36,21 @@ export async function action({ context, params }: Route.ActionArgs) {
     .bind(id, productId)
     .run();
 
-  return { ok: true };
+  const referer = request.headers.get("referer");
+  if (referer) {
+    return redirect(new URL(referer).pathname);
+  }
+  return redirect("/");
 }
 
 export default function AddToCart({ loaderData }: Route.ComponentProps) {
-  const fetcher = useFetcher();
-
   return (
     <div>
-      <fetcher.Form method="post">
+      <form method="post">
         <button type="submit">
           Add to cart - ${loaderData.price}
         </button>
-      </fetcher.Form>
+      </form>
       <p>Cart items: {loaderData.cartCount}</p>
     </div>
   );

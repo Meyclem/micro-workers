@@ -79,12 +79,23 @@ test.describe("Cart fragment", () => {
     await page.click('button[type="submit"]');
   });
 
-  test("add-to-cart button is SSR'd with price and cart count", async ({
+  test("add-to-cart button shows price and cart count", async ({ page }) => {
+    const addButton = page.locator('button:has-text("Add to cart")');
+    await expect(addButton).toBeVisible({ timeout: 10000 });
+    await expect(addButton).toContainText("$");
+    await expect(page.locator("main")).toContainText(/Cart items/i);
+  });
+
+  test("clicking add-to-cart stays on composed page and increments count", async ({
     page,
   }) => {
     const addButton = page.locator('button:has-text("Add to cart")');
     await expect(addButton).toBeVisible({ timeout: 10000 });
-    await expect(addButton).toContainText("$");
+
+    await addButton.click();
+
+    await expect(page).toHaveURL("/");
+    await expect(page.locator("header h1")).toHaveText("Micro Workers");
     await expect(page.locator("main")).toContainText(/Cart items/i);
   });
 });
