@@ -15,7 +15,8 @@
       "Bash(pkill -f 'react-router dev')",
       "WebFetch(domain:developers.cloudflare.com)",
       "WebFetch(domain:github.com)",
-      "WebSearch"
+      "WebSearch",
+      "Bash(grep -E \"\\\\.\\(json|jsonc|md|txt\\)$\")"
     ]
   }
 }
