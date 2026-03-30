@@ -6,7 +6,11 @@ import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
   base: "/_mfe-product/",
-  server: { port: 5174, allowedHosts: true },
+  server: {
+    port: 5174,
+    allowedHosts: true,
+    hmr: { protocol: "ws", host: "localhost", port: 5174 },
+  },
   plugins: [
     cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: 9231 }),
     tailwindcss(),
