@@ -9,7 +9,7 @@ export async function loader({ context, params }: Route.LoaderArgs) {
       new Request(`https://internal/_mfe-product/api/product/${productId}`)
     ).catch(() => null),
     context.cloudflare.env.DB.prepare(
-      "SELECT COUNT(*) as count FROM cart_items"
+      "SELECT COALESCE(SUM(quantity), 0) as count FROM cart_items"
     ).first<{ count: number }>(),
   ]);
 
