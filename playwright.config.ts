@@ -1,9 +1,9 @@
 import { defineConfig } from "@playwright/test";
 
-const TEST_SHELL_PORT = 9787;
-const TEST_AUTH_PORT = 9788;
-const TEST_MFE_PRODUCT_PORT = 9174;
-const TEST_MFE_CART_PORT = 9175;
+const TEST_SHELL_PORT = 11010;
+const TEST_AUTH_PORT = 11020;
+const TEST_MFE_PRODUCT_PORT = 11030;
+const TEST_MFE_CART_PORT = 11040;
 
 export default defineConfig({
   testDir: "./e2e",

@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
-const port = Number(process.env.MFE_PRODUCT_PORT) || 5174;
+const port = Number(process.env.MFE_PRODUCT_PORT) || 10030;
 
 export default defineConfig({
   base: "/_mfe-product/",

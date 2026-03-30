@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev --port ${SHELL_PORT:-8787} --inspector-port ${SHELL_INSPECTOR_PORT:-0}",
+    "dev": "wrangler dev --port ${SHELL_PORT:-10010} --inspector-port 0",
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit"
   },

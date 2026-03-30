@@ -10,7 +10,12 @@
       "Bash(pkill -f \"wrangler dev\")",
       "Bash(pkill -f \"react-router dev\")",
       "Bash(pkill -f \"turbo dev\")",
-      "Bash(npx playwright:*)"
+      "Bash(npx playwright:*)",
+      "Bash(pkill -f workerd)",
+      "Bash(pkill -f 'react-router dev')",
+      "WebFetch(domain:developers.cloudflare.com)",
+      "WebFetch(domain:github.com)",
+      "WebSearch"
     ]
   }
 }

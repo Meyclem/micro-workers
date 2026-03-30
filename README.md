@@ -20,7 +20,7 @@ A lightweight micro-frontend framework POC built on **React Router 7** and **Clo
      ┌──────────────┐ ┌─────────┐ ┌──────────────┐
      │ MFE Product  │ │  Auth   │ │   MFE Cart   │
      │ (RR7 + CF)   │ │ (CF KV) │ │ (RR7 + CF)   │
-     │   D1 [products]│ │         │ │   D1 [cart]  │
+     │ D1 [products]│ │         │ │ D1 [cart]    │
      └──────────────┘ └─────────┘ └──────┬───────┘
                                          │ Service Binding
                                          ▼
@@ -54,7 +54,7 @@ npm run dev
 npm run test:e2e
 ```
 
-Then open http://localhost:8787 — you'll be redirected to login.
+Then open http://localhost:10010 — you'll be redirected to login.
 Use `admin@example.com` / `password123`.
 
 ## Project Structure
@@ -75,12 +75,14 @@ micro-workers/
 
 ## Dev Ports
 
-| Service     | Port  |
-|-------------|-------|
-| Shell       | 8787  |
-| Auth        | 8788  |
-| MFE Product | 5174  |
-| MFE Cart    | 5175  |
+| Service     | Dev (npm run dev) | Test (Playwright) |
+|-------------|-------------------|-------------------|
+| Shell       | 10010             | 11010             |
+| Auth        | 10020             | 11020             |
+| MFE Product | 10030             | 11030             |
+| MFE Cart    | 10040             | 11040             |
+
+Ports are configurable via env vars (`SHELL_PORT`, `AUTH_PORT`, `MFE_PRODUCT_PORT`, `MFE_CART_PORT`).
 
 ## Adding a New MFE
 
