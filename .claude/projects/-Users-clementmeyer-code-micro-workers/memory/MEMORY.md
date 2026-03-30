@@ -1,0 +1,1 @@
+- [No manual testing](feedback_no_manual_testing.md) — Use Playwright, not curl/bash scripts, for testing

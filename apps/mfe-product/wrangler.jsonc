@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "micro-workers-mfe-product",
+  "compatibility_date": "2025-04-04",
+  "main": "./workers/app.ts",
+  "dev": {
+    "inspector_port": 9231
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mfe-product-db",
+      "database_id": "PLACEHOLDER_MFE_PRODUCT_DB_ID"
+    }
+  ]
+}

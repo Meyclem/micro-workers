@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "micro-workers-mfe-cart",
+  "compatibility_date": "2025-04-04",
+  "main": "./workers/app.ts",
+  "dev": {
+    "inspector_port": 9232
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mfe-cart-db",
+      "database_id": "PLACEHOLDER_MFE_CART_DB_ID"
+    }
+  ],
+  "services": [
+    {
+      "binding": "MFE_PRODUCT",
+      "service": "micro-workers-mfe-product"
+    }
+  ]
+}

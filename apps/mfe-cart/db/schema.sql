@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS cart_items (
+  id TEXT PRIMARY KEY,
+  product_id TEXT NOT NULL UNIQUE,
+  quantity INTEGER NOT NULL DEFAULT 1
+);

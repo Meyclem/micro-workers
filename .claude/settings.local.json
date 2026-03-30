@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx turbo:*)",
+      "Bash(npm:*)",
+      "Bash(npx wrangler:*)",
+      "Bash(pkill -f \"wrangler dev\")",
+      "Bash(pkill -f \"react-router dev\")",
+      "Bash(pkill -f \"turbo dev\")",
+      "Bash(npx playwright:*)"
+    ]
+  }
+}

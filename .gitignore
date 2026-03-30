@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.wrangler/
+.turbo/
+.dev.vars
+test-results/
+test-results.json
+
+!.claude
+!CLAUDE.md
+!.npmrc
