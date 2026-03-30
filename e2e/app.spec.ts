@@ -71,7 +71,7 @@ test.describe("Composed page", () => {
   });
 });
 
-test.describe("Cart hydration", () => {
+test.describe("Cart fragment", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/auth/login");
     await page.fill('input[name="email"]', "admin@example.com");
@@ -79,12 +79,12 @@ test.describe("Cart hydration", () => {
     await page.click('button[type="submit"]');
   });
 
-  test("add-to-cart button is interactive (client hydration)", async ({
+  test("add-to-cart button is SSR'd with price and cart count", async ({
     page,
   }) => {
     const addButton = page.locator('button:has-text("Add to cart")');
     await expect(addButton).toBeVisible({ timeout: 10000 });
-    await expect(addButton).toBeEnabled();
+    await expect(addButton).toContainText("$");
     await expect(page.locator("main")).toContainText(/Cart items/i);
   });
 });

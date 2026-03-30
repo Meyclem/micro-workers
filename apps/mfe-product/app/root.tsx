@@ -15,9 +15,7 @@ export function loader({ context }: Route.LoaderArgs) {
 }
 
 export default function App({ loaderData }: Route.ComponentProps) {
-  if (loaderData.isFragment) {
-    return <Outlet />;
-  }
+  if (loaderData.isFragment) return <Outlet />;
 
   return (
     <html lang="en">

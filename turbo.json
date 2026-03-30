@@ -1,5 +1,8 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalPassThroughEnv": [
+    "SHELL_PORT", "AUTH_PORT", "MFE_PRODUCT_PORT", "MFE_CART_PORT"
+  ],
   "tasks": {
     "build": {
       "outputs": ["dist/**", "build/**", ".wrangler/**"],

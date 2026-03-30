@@ -4,15 +4,17 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
+const port = Number(process.env.MFE_PRODUCT_PORT) || 5174;
+
 export default defineConfig({
   base: "/_mfe-product/",
   server: {
-    port: 5174,
+    port,
     allowedHosts: true,
-    hmr: { protocol: "ws", host: "localhost", port: 5174 },
+    hmr: { protocol: "ws", host: "localhost", port },
   },
   plugins: [
-    cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: 9231 }),
+    cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: 0 }),
     tailwindcss(),
     reactRouter(),
     tsconfigPaths(),

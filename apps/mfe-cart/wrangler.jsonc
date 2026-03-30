@@ -3,9 +3,6 @@
   "name": "micro-workers-mfe-cart",
   "compatibility_date": "2025-04-04",
   "main": "./workers/app.ts",
-  "dev": {
-    "inspector_port": 9232
-  },
   "d1_databases": [
     {
       "binding": "DB",

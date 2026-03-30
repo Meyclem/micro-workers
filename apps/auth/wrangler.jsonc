@@ -2,10 +2,6 @@
   "name": "micro-workers-auth",
   "main": "src/index.ts",
   "compatibility_date": "2025-04-01",
-  "dev": {
-    "port": 8788,
-    "inspector_port": 9230
-  },
   "kv_namespaces": [
     {
       "binding": "SESSIONS",
